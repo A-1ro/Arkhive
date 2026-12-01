@@ -1,6 +1,9 @@
 # Keep tool selection explicit; fail instead of silently running another pnpm.
 packageManagerStrictVersion: true
 managePackageManagerVersions: false
+# pnpm 11 replaces the two settings above with pmOnFail. Keep the legacy
+# settings so pnpm 10 clients also reject an incompatible pinned version.
+pmOnFail: error
 
 # Unreviewed dependency lifecycle scripts must stop installation.
 strictDepBuilds: true

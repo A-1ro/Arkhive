@@ -1,5 +1,26 @@
 # pnpm 移行と適用手順
 
+## 2026-12-01: pnpm 11.28.5へのセキュリティ更新
+
+現在の固定版は `pnpm@11.28.5` です。CIと同じ修正済みNode.js 22.23.5で
+JavaScript版pnpmを実行します。以下のpnpm 10への移行記録は過去の状態です。
+
+[GHSA-8phr-vrxr-cgqc](https://github.com/pnpm/pnpm/security/advisories/GHSA-8phr-vrxr-cgqc)の
+アーカイブ展開時のメモリー枯渇は11.28.1で修正されました。
+pnpm 10の最新10.34.9にも上限のない `gunzipSync` が残るため、
+[レジストリー検証の修正](https://github.com/pnpm/pnpm/security/advisories/GHSA-vhr2-359g-qgjm)も
+含む11.28.5へ固定します。
+
+`pmOnFail: error` で別版の実行を拒否し、暗黙のダウンロードを防ぎます。
+pnpm 10クライアントにも別版を拒否させるため、従来の2設定も残します。
+pnpm 11は従来のキーを無視する警告を出し、`pmOnFail` を使います。
+`minimumReleaseAge: 1440`、`strictDepBuilds`、版を限定した `allowBuilds`、
+`blockExoticSubdeps`、frozen installは維持します。
+
+この変更はWorkers Buildsの外部設定を書き換えません。`PNPM_VERSION` が明示設定されて
+いる場合、このリビジョンのビルド前に `11.28.5` へ合わせる必要があります。
+本更新ではビルド起動・デプロイを行いません。
+
 ## 固定バージョンと保護範囲
 
 `packageManager: pnpm@10.34.7` を開発、GitHub Actions、Workers Builds で共通にします。
