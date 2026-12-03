@@ -21,3 +21,6 @@ blockExoticSubdeps: true
 # Remove once the parent includes ws >=8.23.0 with bounded automatic pongs.
 overrides:
   miniflare@5.20261119.0-beta>ws: 8.23.0
+  # libheif <1.23.6 has HEIF/AVIF decoder advisories, including CVE-2026-142502.
+  # Miniflare pins Sharp; remove after the parent includes Sharp >=0.35.6.
+  miniflare@5.20261119.0-beta>sharp: 0.35.6

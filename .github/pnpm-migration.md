@@ -22,6 +22,10 @@ pnpm 11は従来のキーを無視する警告を出し、`pmOnFail` を使い�
 いる場合、このリビジョンのビルド前に `11.29.0` へ合わせる必要があります。
 本更新ではビルド起動・デプロイを行いません。
 
+CIのsetup-nodeキャッシュは、同梱XML検証の
+[GHSA-7cfw-w2rf-f3jc](https://github.com/NaturalIntelligence/fast-xml-parser/security/advisories/GHSA-7cfw-w2rf-f3jc)が
+上流で修正されるまで無効にします。インストールと検証は毎回実行します。
+
 ## 固定バージョンと保護範囲
 
 `packageManager: pnpm@10.34.7` を開発、GitHub Actions、Workers Builds で共通にします。
