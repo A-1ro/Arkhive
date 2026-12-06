@@ -1,5 +1,14 @@
 # pnpm 移行と適用手順
 
+## 2026-12-06: Wranglerの同梱ws修正
+
+[Wrangler 4.171.0](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.171.0)で
+同梱wsを8.23.1へ更新し、GHSA-37g9-w4hg-h9qrの修正を取り込みます。
+Miniflare 5.20261201.0-betaもws 8.23.1を固定するため、ws overrideは削除します。
+Sharp 0.35.6のoverrideは新しいMiniflareに限定して維持します。
+workerdは1.20261201.1へ更新し、install.jsを点検して許可版を置き換えます。
+pnpm 11.29.0と公開待機・build許可・外部依存の保護設定を維持します。
+
 ## 2026-12-01: pnpm 11.29.0へのセキュリティ更新
 
 現在の固定版は `pnpm@11.29.0` です。CIと同じ修正済みNode.js 22.23.5で

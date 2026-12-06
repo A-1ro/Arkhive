@@ -9,7 +9,7 @@ pmOnFail: error
 strictDepBuilds: true
 allowBuilds:
   esbuild@0.28.2: true
-  workerd@1.20261119.1: true
+  workerd@1.20261201.1: true
   # The optional macOS watcher ships a prebuilt binary; no rebuild is needed.
   fsevents@2.3.3: false
 
@@ -17,10 +17,7 @@ allowBuilds:
 minimumReleaseAge: 1440
 blockExoticSubdeps: true
 
-# GHSA-37g9-w4hg-h9qr: Miniflare and the latest parent release pin ws 8.21.0.
-# Remove once the parent includes ws >=8.23.0 with bounded automatic pongs.
 overrides:
-  miniflare@5.20261119.0-beta>ws: 8.23.0
   # libheif <1.23.6 has HEIF/AVIF decoder advisories, including CVE-2026-142502.
   # Miniflare pins Sharp; remove after the parent includes Sharp >=0.35.6.
-  miniflare@5.20261119.0-beta>sharp: 0.35.6
+  miniflare@5.20261201.0-beta>sharp: 0.35.6
