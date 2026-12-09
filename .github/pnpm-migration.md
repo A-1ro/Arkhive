@@ -1,5 +1,24 @@
 # pnpm 移行と適用手順
 
+## 2026-12-09: Node.jsとform-dataのセキュリティ更新
+
+[Node.jsの12月9日セキュリティリリース](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)に
+合わせ、CIのビルド・テスト・依存監査・CodeQL抽出で使うNode.jsを22.24.0へ固定します。
+作業用Nodeも公式SHASUMS256.txtと照合してから使用します。
+一時的なPATH切替ではクラウド環境の既定Nodeは恒久更新されません。
+GitHub Actions自身を実行するNodeはホスト側の管理対象です。
+本番Workerの実行基盤はCloudflareの公式告知と別途照合します。
+
+**このリビジョンの適用前に、Workers Buildsの`NODE_VERSION`を`22.24.0`、
+`PNPM_VERSION`を`11.29.0`へ合わせ、ビルド時の実バージョンを確認してください。**
+この変更では外部設定変更・ビルド起動・デプロイを行いません。
+
+[form-dataのGHSA-wxgx-7vwv-qx7f](https://github.com/form-data/form-data/security/advisories/GHSA-wxgx-7vwv-qx7f)の
+修正版4.0.7を、24時間の公開待機後に取り込みます。
+依存経路は`wrangler → cloudflare → @types/node-fetch → form-data`で、
+Arkhiveには未信頼のContent-Typeや独自ヘッダーをこのライブラリーへ渡す呼び出しはありません。
+親の既存範囲内でlockfileだけを更新し、overrideやbuild許可は追加しません。
+
 ## 2026-12-06: Wranglerの同梱ws修正
 
 [Wrangler 4.171.0](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.171.0)で
@@ -11,7 +30,7 @@ pnpm 11.29.0と公開待機・build許可・外部依存の保護設定を維持
 
 ## 2026-12-01: pnpm 11.29.0へのセキュリティ更新
 
-現在の固定版は `pnpm@11.29.0` です。CIと同じ修正済みNode.js 22.23.5で
+現在の固定版は `pnpm@11.29.0` です。CIと同じ修正済みNode.js 22.24.0で
 JavaScript版pnpmを実行します。以下のpnpm 10への移行記録は過去の状態です。
 
 [GHSA-8phr-vrxr-cgqc](https://github.com/pnpm/pnpm/security/advisories/GHSA-8phr-vrxr-cgqc)の
