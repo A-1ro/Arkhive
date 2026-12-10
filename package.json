@@ -20,19 +20,19 @@
     "check:native": "node scripts/check-native-dependencies.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "hono": "^4.13.23",
-    "lucide-react": "^1.59.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.2.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "latest",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vite": "latest",
     "vitest": "latest",
