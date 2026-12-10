@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "hono": "^4.13.18",
+    "hono": "^4.13.23",
     "lucide-react": "^1.59.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -36,7 +36,7 @@
     "typescript": "^7.0.2",
     "vite": "latest",
     "vitest": "latest",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.172.1"
   },
-  "packageManager": "pnpm@10.34.7"
+  "packageManager": "pnpm@11.29.0"
 }

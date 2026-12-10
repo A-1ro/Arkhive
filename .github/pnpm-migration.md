@@ -1,5 +1,72 @@
 # pnpm 移行と適用手順
 
+## 2026-12-10: Wranglerのremote preview保護
+
+[Wrangler 4.172.1の公式修正](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.172.1)を
+取り込み、remote previewへ開発者の資格情報を追加する前に、ブラウザーの接続元とHostを検証します。
+別ポートのフロントエンドを含む異なるOriginのブラウザー要求は拒否されます。
+プログラム内の`Worker.fetch()`は引き続き任意のOriginを扱えます。
+通常の`dev:worker`はローカル開発の設定を維持します。
+
+Miniflareを5.20261207.1、workerdを1.20261207.1へ更新します。
+workerdのinstall.jsを点検し、許可版を正確に置き換えます。
+新MiniflareもSharp 0.35.5を固定するため、Sharp 0.35.6のoverrideを新しい親だけに限定します。
+公開待機・厳密なbuild許可・固定pnpmを維持し、無関係な直接依存は更新しません。
+
+## 2026-12-09: Node.jsとform-dataのセキュリティ更新
+
+[Node.jsの12月9日セキュリティリリース](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)に
+合わせ、CIのビルド・テスト・依存監査・CodeQL抽出で使うNode.jsを22.24.0へ固定します。
+作業用Nodeも公式SHASUMS256.txtと照合してから使用します。
+一時的なPATH切替ではクラウド環境の既定Nodeは恒久更新されません。
+GitHub Actions自身を実行するNodeはホスト側の管理対象です。
+本番Workerの実行基盤はCloudflareの公式告知と別途照合します。
+
+**このリビジョンの適用前に、Workers Buildsの`NODE_VERSION`を`22.24.0`、
+`PNPM_VERSION`を`11.29.0`へ合わせ、ビルド時の実バージョンを確認してください。**
+この変更では外部設定変更・ビルド起動・デプロイを行いません。
+
+[form-dataのGHSA-wxgx-7vwv-qx7f](https://github.com/form-data/form-data/security/advisories/GHSA-wxgx-7vwv-qx7f)の
+修正版4.0.7を、24時間の公開待機後に取り込みます。
+依存経路は`wrangler → cloudflare → @types/node-fetch → form-data`で、
+Arkhiveには未信頼のContent-Typeや独自ヘッダーをこのライブラリーへ渡す呼び出しはありません。
+親の既存範囲内でlockfileだけを更新し、overrideやbuild許可は追加しません。
+
+## 2026-12-06: Wranglerの同梱ws修正
+
+[Wrangler 4.171.0](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.171.0)で
+同梱wsを8.23.1へ更新し、GHSA-37g9-w4hg-h9qrの修正を取り込みます。
+Miniflare 5.20261201.0-betaもws 8.23.1を固定するため、ws overrideは削除します。
+Sharp 0.35.6のoverrideは新しいMiniflareに限定して維持します。
+workerdは1.20261201.1へ更新し、install.jsを点検して許可版を置き換えます。
+pnpm 11.29.0と公開待機・build許可・外部依存の保護設定を維持します。
+
+## 2026-12-01: pnpm 11.29.0へのセキュリティ更新
+
+現在の固定版は `pnpm@11.29.0` です。CIと同じ修正済みNode.js 22.24.0で
+JavaScript版pnpmを実行します。以下のpnpm 10への移行記録は過去の状態です。
+
+[GHSA-8phr-vrxr-cgqc](https://github.com/pnpm/pnpm/security/advisories/GHSA-8phr-vrxr-cgqc)の
+アーカイブ展開時のメモリー枯渇は11.28.1で修正されました。
+pnpm 10の最新10.34.9にも上限のない `gunzipSync` が残るため、
+[レジストリー検証の修正](https://github.com/pnpm/pnpm/security/advisories/GHSA-vhr2-359g-qgjm)も
+含み、同梱UndiciやIPアドレス解析の修正、frozen installでの外部推移依存の拒否も
+取り込む11.29.0へ固定します。
+
+`pmOnFail: error` で別版の実行を拒否し、暗黙のダウンロードを防ぎます。
+pnpm 10クライアントにも別版を拒否させるため、従来の2設定も残します。
+pnpm 11は従来のキーを無視する警告を出し、`pmOnFail` を使います。
+`minimumReleaseAge: 1440`、`strictDepBuilds`、版を限定した `allowBuilds`、
+`blockExoticSubdeps`、frozen installは維持します。
+
+この変更はWorkers Buildsの外部設定を書き換えません。`PNPM_VERSION` が明示設定されて
+いる場合、このリビジョンのビルド前に `11.29.0` へ合わせる必要があります。
+本更新ではビルド起動・デプロイを行いません。
+
+CIのsetup-nodeキャッシュは、同梱XML検証の
+[GHSA-7cfw-w2rf-f3jc](https://github.com/NaturalIntelligence/fast-xml-parser/security/advisories/GHSA-7cfw-w2rf-f3jc)が
+上流で修正されるまで無効にします。インストールと検証は毎回実行します。
+
 ## 固定バージョンと保護範囲
 
 `packageManager: pnpm@10.34.7` を開発、GitHub Actions、Workers Builds で共通にします。
