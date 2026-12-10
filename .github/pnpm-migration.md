@@ -1,5 +1,18 @@
 # pnpm 移行と適用手順
 
+## 2026-12-10: Wranglerのremote preview保護
+
+[Wrangler 4.172.1の公式修正](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.172.1)を
+取り込み、remote previewへ開発者の資格情報を追加する前に、ブラウザーの接続元とHostを検証します。
+別ポートのフロントエンドを含む異なるOriginのブラウザー要求は拒否されます。
+プログラム内の`Worker.fetch()`は引き続き任意のOriginを扱えます。
+通常の`dev:worker`はローカル開発の設定を維持します。
+
+Miniflareを5.20261207.1、workerdを1.20261207.1へ更新します。
+workerdのinstall.jsを点検し、許可版を正確に置き換えます。
+新MiniflareもSharp 0.35.5を固定するため、Sharp 0.35.6のoverrideを新しい親だけに限定します。
+公開待機・厳密なbuild許可・固定pnpmを維持し、無関係な直接依存は更新しません。
+
 ## 2026-12-09: Node.jsとform-dataのセキュリティ更新
 
 [Node.jsの12月9日セキュリティリリース](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)に
