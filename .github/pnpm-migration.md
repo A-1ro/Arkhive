@@ -1,5 +1,17 @@
 # pnpm 移行と適用手順
 
+## 2026-12-11: Miniflareのwsを8.23.2へ限定更新
+
+wsの[断片保持DoS](https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234)と
+[未捕捉TypeError](https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr)の修正版を、
+`miniflare@5.20261207.1>ws: 8.23.2`で適用します。
+親が修正版を固定するまでの限定overrideで、build許可や公開待機は変更しません。
+親を更新するときはこのoverrideを再評価し、不要になれば削除します。
+
+WranglerのJavaScript内へコンパイルされたwsは、このoverrideでは置換できません。
+同梱コピーの修正状況は親の公式配布物で別途確認します。
+公開WorkerにWebSocket経路はなく、対象は開発ツールのコピーです。
+
 ## 2026-12-10: Wranglerのremote preview保護
 
 [Wrangler 4.172.1の公式修正](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.172.1)を
