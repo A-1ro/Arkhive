@@ -21,3 +21,6 @@ overrides:
   # libheif <1.23.6 has HEIF/AVIF decoder advisories, including CVE-2026-142502.
   # Miniflare pins Sharp; remove after the parent includes Sharp >=0.35.6.
   miniflare@5.20261207.1>sharp: 0.35.6
+  # GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr: fixed in ws 8.23.2.
+  # Remove when Miniflare pins the fix; Wrangler's compiled copy is separate.
+  miniflare@5.20261207.1>ws: 8.23.2
