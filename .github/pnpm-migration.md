@@ -1,5 +1,31 @@
 # pnpm 移行と適用手順
 
+## 2026-12-13: MiniflareのWebSocket拒否処理とUndiciの修正
+
+[Miniflare 5.20261208.1](https://github.com/cloudflare/workers-sdk/releases/tag/miniflare%405.20261208.1)の
+接続拒否後のプロセス終了修正を、Wrangler 4.173.1経由で取り込みます。
+Sharpとwsの限定overrideを新しいMiniflareへ対応させ、workerdの固定許可も揃えます。
+
+新しい親が固定するUndici 8.13.1には既知報告が残るため、
+Wrangler、Miniflare、workers-utilsの3経路を8.14.1へ限定します。
+共有cacheやredirectのinterceptor、独自TLS設定、HTTP/2等の適用条件を
+通常のAgent構成と区別します。親が修正版を固定したらoverrideを撤去してください。
+
+Wranglerにコンパイル済みのws 8.23.1は引き続き未修正です。
+この更新や外部依存のoverrideで置き換わったとは扱いません。
+
+## 2026-12-11: Miniflareのwsを8.23.2へ限定更新
+
+wsの[断片保持DoS](https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234)と
+[未捕捉TypeError](https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr)の修正版を、
+`miniflare@5.20261207.1>ws: 8.23.2`で適用します。
+親が修正版を固定するまでの限定overrideで、build許可や公開待機は変更しません。
+親を更新するときはこのoverrideを再評価し、不要になれば削除します。
+
+WranglerのJavaScript内へコンパイルされたwsは、このoverrideでは置換できません。
+同梱コピーの修正状況は親の公式配布物で別途確認します。
+公開WorkerにWebSocket経路はなく、対象は開発ツールのコピーです。
+
 ## 2026-12-10: Wranglerのremote preview保護
 
 [Wrangler 4.172.1の公式修正](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.172.1)を
