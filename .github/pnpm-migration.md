@@ -1,5 +1,16 @@
 # pnpm 移行と適用手順
 
+## 2026-12-13: pnpm 11.29.1のセキュリティ修正
+
+[公式11.29.1リリース](https://github.com/pnpm/pnpm/releases/tag/v11.29.1)に固定します。
+同梱cross-spawn 7.1.2、glob 14.0.6、minimatch 11.0.12の修正と、
+パッケージtarの解釈、端末制御文字の除去、node_modulesリンク先の保護を取り込みます。
+Node.js 22.24.0、既存lockfile、build許可、公開待機の設定は維持します。
+
+node-gypの同梱tarは8.0.2で、既知の条件付き報告が残ります。
+この更新で全同梱依存を修正済みとは扱いません。許可済みのesbuildとworkerdは
+node-gypを起動しません。将来その経路を使う場合は修正済み親を再評価してください。
+
 ## 2026-12-10: Wranglerのremote preview保護
 
 [Wrangler 4.172.1の公式修正](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.172.1)を
