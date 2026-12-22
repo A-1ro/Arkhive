@@ -9,7 +9,7 @@ pmOnFail: error
 strictDepBuilds: true
 allowBuilds:
   esbuild@0.28.2: true
-  workerd@1.20261207.1: true
+  workerd@1.20261208.1: true
   # The optional macOS watcher ships a prebuilt binary; no rebuild is needed.
   fsevents@2.3.3: false
 
@@ -20,4 +20,12 @@ blockExoticSubdeps: true
 overrides:
   # libheif <1.23.6 has HEIF/AVIF decoder advisories, including CVE-2026-142502.
   # Miniflare pins Sharp; remove after the parent includes Sharp >=0.35.6.
-  miniflare@5.20261207.1>sharp: 0.35.6
+  miniflare@5.20261208.1>sharp: 0.35.6
+  # GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-25qv-j4h4-x525,
+  # GHSA-8862-65x6-997w: fixed in ws 8.23.4.
+  # Remove when Miniflare pins the fix; Wrangler's compiled copy is separate.
+  miniflare@5.20261208.1>ws: 8.23.4
+  # Undici 8.14.1 fixes redirect/cache/TLS/HTTP2 advisories; parent pins 8.13.1.
+  wrangler@4.173.1>undici: 8.14.1
+  miniflare@5.20261208.1>undici: 8.14.1
+  "@cloudflare/workers-utils@0.64.0>undici": 8.14.1
