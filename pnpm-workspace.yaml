@@ -21,9 +21,10 @@ overrides:
   # libheif <1.23.6 has HEIF/AVIF decoder advisories, including CVE-2026-142502.
   # Miniflare pins Sharp; remove after the parent includes Sharp >=0.35.6.
   miniflare@5.20261208.1>sharp: 0.35.6
-  # GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr: fixed in ws 8.23.2.
+  # GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-25qv-j4h4-x525,
+  # GHSA-8862-65x6-997w: fixed in ws 8.23.4.
   # Remove when Miniflare pins the fix; Wrangler's compiled copy is separate.
-  miniflare@5.20261208.1>ws: 8.23.2
+  miniflare@5.20261208.1>ws: 8.23.4
   # Undici 8.14.1 fixes redirect/cache/TLS/HTTP2 advisories; parent pins 8.13.1.
   wrangler@4.173.1>undici: 8.14.1
   miniflare@5.20261208.1>undici: 8.14.1
