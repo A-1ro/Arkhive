@@ -836,6 +836,38 @@ describe("D1 persistence and access control", () => {
     );
     expect(await response.text()).toContain("Arkhive");
   });
+  it("releases the asset response stream after serving HEAD", async () => {
+    let cancelled = false;
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("Arkhive"));
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+    const response = await app.request(
+      `${canonicalOrigin}/`,
+      { method: "HEAD" },
+      {
+        ...proxy.env,
+        ASSETS: {
+          ...proxy.env.ASSETS,
+          fetch: async () =>
+            new Response(body, {
+              headers: { "Content-Type": "text/html", "Content-Length": "7" },
+            }),
+        },
+      },
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toBe("text/html");
+    expect(response.headers.get("Content-Length")).toBe("7");
+    expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(response.body).toBeNull();
+    expect(await response.text()).toBe("");
+    expect(cancelled).toBe(true);
+  });
   it("redirects both retired hosts while keeping their draft export endpoints available", async () => {
     for (const origin of legacyOrigins) {
       const redirect = await app.request(
